@@ -494,6 +494,7 @@ html[lang="zh-TW"] .gallery-card figcaption strong{font-family:'Noto Serif CJK T
   .quote-form{width:100%}
   .steps-grid{grid-template-columns:1fr}
   .step-card{padding:24px 0;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:24px}
+  .step-card + .step-card{padding-top:40px}
   .step-card:last-child{border-bottom:0}
   .step-card small{grid-column:2;margin-top:0}
   .future-grid{grid-template-columns:1fr;gap:24px}
@@ -616,6 +617,7 @@ html[lang="zh-TW"] .gallery-card figcaption strong{font-family:'Noto Serif CJK T
   .status-pill{grid-column:2;justify-self:start;margin:0;white-space:normal;font-size:12px;line-height:1.5;padding:5px 9px}
 
   .step-card{padding:20px 0;min-height:0}
+  .step-card + .step-card{padding-top:32px}
   .step-card h3{font-size:24px;line-height:1.3;margin-bottom:12px}
   .step-card small{margin-top:16px;padding-top:10px;font-size:12px}
   .packing-note{padding:16px;gap:16px;margin-top:24px}
