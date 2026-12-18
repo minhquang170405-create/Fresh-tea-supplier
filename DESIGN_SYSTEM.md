@@ -50,6 +50,13 @@ The content container is capped at **1240px**. It has 32px minimum side gutters 
 
 Use native HTML controls and the existing CSS/JS rather than adding a UI framework. Keep the brand logo as supplied. The gallery photos come from the owner's `photos/` folder, but the exact location and production stage of each image have not been independently verified. No invented tasting notes, certifications, health claims, partners, or contact methods. All four language pages must keep the same section intent, placeholder status, and interaction meaning.
 
+### Navigation and responsive gallery details
+
+- The compact menu trigger precedes the navigation in the DOM: Tab from the open trigger enters the first link. Escape restores focus to the trigger; focus exit, an outside click, and breakpoint changes close the menu.
+- Language changes link to the reading section, not a contact-data URL. A localized confirmation lets the reader keep an unsent draft by cancelling; the preview never saves, sends or copies contact fields.
+- Both galleries expose 480, 800 and 1080px WebP candidates and retain the full original for higher resolutions. The browser chooses according to slot width and pixel density. A floating return link moves clear of a gallery arrow on collision.
+- Split headings without an eyebrow align to the top edge of their supporting copy on desktop. The separate tea-story eyebrow offset is intentional.
+
 ## Review gate before publishing
 
 1. Inspect every page at 320, 375, 768, 980, 1024, and 1440px; check the hero at roughly 700px and 800px viewport heights. Confirm no horizontal overflow and that text/actions remain readable.

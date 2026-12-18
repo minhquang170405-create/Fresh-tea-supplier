@@ -4,68 +4,102 @@ const languageSwitcher = document.querySelector('.language-switcher');
 const menuOpenLabel = menuButton?.dataset.menuOpenLabel || 'Mở menu';
 const menuCloseLabel = menuButton?.dataset.menuCloseLabel || 'Đóng menu';
 
-// Reveal the return link only after the introduction clears the sticky header.
-const openingHero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.site-header');
+const openingHero = document.querySelector('.hero');
 const backToTop = document.querySelector('.back-to-top');
 if (openingHero && siteHeader && backToTop) {
-  let heroObserver;
-  const observeOpening = () => {
-    const headerHeight = siteHeader.getBoundingClientRect().height;
-    const updateVisibility = () => {
-      backToTop.hidden = openingHero.getBoundingClientRect().bottom > headerHeight;
-    };
-    heroObserver?.disconnect();
-    heroObserver = new IntersectionObserver(updateVisibility, {
-      rootMargin: `-${headerHeight}px 0px 0px 0px`,
-      threshold: 0,
-    });
-    heroObserver.observe(openingHero);
-    updateVisibility();
+  const arrows = [...document.querySelectorAll('[data-gallery-next]')];
+  let frame = 0, shift = 0;
+  const update = () => {
+    frame = 0;
+    backToTop.hidden = openingHero.getBoundingClientRect().bottom > siteHeader.getBoundingClientRect().bottom;
+    if (backToTop.hidden) return;
+    const rect = backToTop.getBoundingClientRect();
+    // Compare the preferred (unshifted) position so the link cannot oscillate.
+    const left = rect.left + shift, right = rect.right + shift;
+    let required = 0;
+    for (const arrow of arrows) {
+      const a = arrow.getBoundingClientRect(), gap = 8;
+      if (rect.top < a.bottom + gap && rect.bottom > a.top - gap && left < a.right + gap && right > a.left - gap) {
+        required = Math.max(required, Math.ceil(right - a.left + gap));
+      }
+    }
+    if (required !== shift) {
+      shift = required;
+      backToTop.style.setProperty('--gallery-clearance', shift + 'px');
+    }
   };
-  observeOpening();
-  new ResizeObserver(observeOpening).observe(siteHeader);
-  window.addEventListener('pageshow', observeOpening);
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  if (window.ResizeObserver) {
+    const sizes = new ResizeObserver(schedule);
+    [siteHeader, openingHero, document.body].forEach(el => sizes.observe(el));
+  }
+  update();
 }
 
-menuButton?.addEventListener('click', () => {
-  const isOpen = menu.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? menuCloseLabel : menuOpenLabel);
-  if (isOpen && languageSwitcher) languageSwitcher.open = false;
+const compactNav = window.matchMedia('(max-width: 1100px)');
+function setMenu(open) {
+  if (!menu || !menuButton) return;
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? menuCloseLabel : menuOpenLabel);
+  if (open && languageSwitcher) languageSwitcher.open = false;
+}
+menuButton?.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+const closeOutsideMenu = e => {
+  if (menu?.classList.contains('open') && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
+};
+document.addEventListener('focusin', closeOutsideMenu);
+document.addEventListener('click', e => {
+  closeOutsideMenu(e);
+  if (languageSwitcher?.open && !languageSwitcher.contains(e.target)) languageSwitcher.open = false;
 });
-
-menu?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    menu.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', menuOpenLabel);
-  });
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
+compactNav.addEventListener('change', () => setMenu(false));
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
   if (languageSwitcher?.open) {
     languageSwitcher.open = false;
     languageSwitcher.querySelector('summary')?.focus();
-  }
-  if (menu?.classList.contains('open')) {
-    menu.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', menuOpenLabel);
+  } else if (menu?.classList.contains('open')) {
+    setMenu(false);
     menuButton?.focus();
   }
 });
 
-document.addEventListener('click', (event) => {
-  if (languageSwitcher?.open && !languageSwitcher.contains(event.target)) languageSwitcher.open = false;
-});
-
+const readingSections = [...document.querySelectorAll('main > section')];
+const languageLinks = [...(languageSwitcher?.querySelectorAll('a[lang]') || [])];
+const syncLanguageLinks = () => {
+  const guide = (siteHeader?.getBoundingClientRect().bottom || 0) + Math.min(110, innerHeight * 0.15);
+  let id = '';
+  for (const section of readingSections) {
+    if (section.getBoundingClientRect().top > guide) break;
+    id = section.id;
+  }
+  languageLinks.forEach(link => { link.hash = id; });
+};
 languageSwitcher?.addEventListener('toggle', () => {
-  if (!languageSwitcher.open || !menu?.classList.contains('open')) return;
-  menu.classList.remove('open');
-  menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.setAttribute('aria-label', menuOpenLabel);
+  if (languageSwitcher.open) { setMenu(false); syncLanguageLinks(); }
+});
+languageLinks.forEach(link => {
+  link.addEventListener('focus', syncLanguageLinks);
+  link.addEventListener('contextmenu', syncLanguageLinks);
+  link.addEventListener('click', event => {
+    syncLanguageLinks();
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.getAttribute('aria-current') === 'page') {
+      event.preventDefault();
+      languageSwitcher.open = false;
+      languageSwitcher.querySelector('summary')?.focus();
+      return;
+    }
+    // Never serialize or store contact details. Cancelling keeps all fields in place.
+    const dirty = [...(quoteForm?.querySelectorAll('input, textarea') || [])].some(field => field.value !== field.defaultValue);
+    if (dirty && !window.confirm(languageSwitcher.dataset.draftWarning)) event.preventDefault();
+  });
 });
 
 document.querySelectorAll('[data-gallery]').forEach((gallery) => {
@@ -151,14 +185,15 @@ const clearFieldError = (field) => {
   if (error) { error.textContent = ''; error.hidden = true; }
 };
 const validateField = (field) => {
-  const valid = field.checkValidity();
+  const blankText = field.required && (field.name === 'name' || field.name === 'message') && !field.value.trim();
+  const valid = !blankText && field.checkValidity();
   const error = fieldError(field);
   if (valid) {
     clearFieldError(field);
   } else {
     field.setAttribute('aria-invalid', 'true');
     if (error) {
-      error.textContent = field.validity.valueMissing ? field.dataset.requiredMessage : (field.dataset.invalidMessage || field.validationMessage);
+      error.textContent = (blankText || field.validity.valueMissing) ? field.dataset.requiredMessage : (field.dataset.invalidMessage || field.validationMessage);
       error.hidden = false;
     }
   }

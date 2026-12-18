@@ -13,8 +13,8 @@
     <link rel="alternate" hreflang="zh-TW" href="https://minhquang170405-create.github.io/Fresh-tea-supplier/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://minhquang170405-create.github.io/Fresh-tea-supplier/" />
     <link rel="stylesheet" href="fonts.css" />
-    <link rel="stylesheet" href="styles.css?v=20261214a" />
-    <script src="script.js?v=20261112a" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261218b" />
+    <script src="script.js?v=20261218b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -25,6 +25,9 @@
           <span class="brand-image"><img src="assets/logo.jpg" alt="Biểu trưng lá trà TS 567" /></span>
           <span class="brand-copy"><strong>TS <em>567</em></strong><small>MÃ DỌ</small></span>
         </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-menu-open-label="Mở menu" data-menu-close-label="Đóng menu">
+          <span></span><span></span><span></span>
+        </button>
         <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
           <a href="#san-pham">Sản phẩm</a>
           <a href="#vung-tra">Vùng trà</a>
@@ -33,7 +36,7 @@
           <a href="#ve-ts567">Về TS 567</a>
           <a class="nav-cta" href="#lien-he">Liên hệ hợp tác <span aria-hidden="true">↗</span></a>
         </nav>
-        <details class="language-switcher">
+        <details class="language-switcher" data-draft-warning="Đổi ngôn ngữ sẽ xóa nội dung biểu mẫu bạn đang nhập. Bạn có muốn tiếp tục không?">
           <summary aria-label="Chọn ngôn ngữ, hiện tại: Tiếng Việt"><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.4 4 5.7 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.7-4-9s1.5-6.6 4-9Z" /></svg><span class="language-code">VI</span><svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" /></svg></summary>
           <div class="language-menu">
             <a href="./" lang="vi" aria-current="page">Tiếng Việt</a>
@@ -42,9 +45,6 @@
             <a href="zh-tw.html" lang="zh-TW">繁體中文（台灣）</a>
           </div>
         </details>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-menu-open-label="Mở menu" data-menu-close-label="Đóng menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </header>
 
@@ -65,7 +65,7 @@
         </figure>
       </section>
 
-      <section class="proof-strip" aria-label="Điểm đặc biệt của Trà Biển TS 567">
+      <section id="diem-noi-bat" class="proof-strip" aria-label="Điểm đặc biệt của Trà Biển TS 567">
         <div class="wrap proof-grid">
           <div><strong>Vùng núi Cù Mông</strong><small>MIỀN TRUNG VIỆT NAM</small></div>
           <div><strong>Thu hái thủ công</strong><small>TRÂN TRỌNG TỪNG BÚP TRÀ</small></div>
@@ -74,7 +74,7 @@
         </div>
       </section>
 
-      <section class="section supplier-intro" aria-labelledby="supplier-title">
+      <section id="cau-chuyen" class="section supplier-intro" aria-labelledby="supplier-title">
         <div class="wrap supplier-intro-grid">
           <div>
             <p class="eyebrow">CÂU CHUYỆN VỀ TRÀ BIỂN TS 567</p>
@@ -155,12 +155,12 @@
               <button class="gallery-arrow" type="button" data-gallery-next aria-label="Ảnh tiếp theo" aria-controls="tea-gallery">→</button>
             </div>
             <div class="gallery-track" id="tea-gallery" tabindex="0" role="region" aria-label="Thư viện ảnh cây trà và cảnh quan vùng đồi">
-              <figure class="gallery-card"><img src="assets/gallery/01-vuon-tra.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Những cây trà xanh trên sườn đồi" /><figcaption><span>01 / 06</span><strong>Cây trà trên sườn đồi</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/gallery/02-suon-doi.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Sườn đồi có cây trồng dưới bầu trời nhiều mây" /><figcaption><span>02 / 06</span><strong>Sườn đồi dưới trời mây</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/gallery/03-vung-doi.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Cảnh quan sườn đồi nhìn về thung lũng" /><figcaption><span>03 / 06</span><strong>Cảnh quan vùng đồi</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/gallery/04-doi-duoi-troi-may.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Các triền đồi với cây xanh và đường đất" /><figcaption><span>04 / 06</span><strong>Triền đồi và cây xanh</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/hero/rocky-hillside-1280.webp" srcset="assets/hero/rocky-hillside-800.webp 800w, assets/hero/rocky-hillside-1280.webp 1280w" sizes="(max-width: 560px) calc(100vw - 32px), 50vw" width="1280" height="960" loading="lazy" decoding="async" alt="Sườn núi xanh với những mỏm đá" /><figcaption><span>05 / 06</span><strong>Sườn núi đá</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/gallery/06-toan-canh-vung-doi.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Toàn cảnh các sườn đồi xanh dưới trời mây" /><figcaption><span>06 / 06</span><strong>Toàn cảnh vùng đồi</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/gallery/01-vuon-tra.jpg" srcset="assets/gallery/01-vuon-tra-480.webp 480w, assets/gallery/01-vuon-tra-800.webp 800w, assets/gallery/01-vuon-tra-1080.webp 1080w, assets/gallery/01-vuon-tra.jpg 1800w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1800" height="1350" loading="lazy" decoding="async" alt="Những cây trà xanh trên sườn đồi" /><figcaption><span>01 / 06</span><strong>Cây trà trên sườn đồi</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/gallery/02-suon-doi.webp" srcset="assets/gallery/02-suon-doi-480.webp 480w, assets/gallery/02-suon-doi-800.webp 800w, assets/gallery/02-suon-doi-1080.webp 1080w, assets/gallery/02-suon-doi.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Sườn đồi có cây trồng dưới bầu trời nhiều mây" /><figcaption><span>02 / 06</span><strong>Sườn đồi dưới trời mây</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/gallery/03-vung-doi.webp" srcset="assets/gallery/03-vung-doi-480.webp 480w, assets/gallery/03-vung-doi-800.webp 800w, assets/gallery/03-vung-doi-1080.webp 1080w, assets/gallery/03-vung-doi.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Cảnh quan sườn đồi nhìn về thung lũng" /><figcaption><span>03 / 06</span><strong>Cảnh quan vùng đồi</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/gallery/04-doi-duoi-troi-may.webp" srcset="assets/gallery/04-doi-duoi-troi-may-480.webp 480w, assets/gallery/04-doi-duoi-troi-may-800.webp 800w, assets/gallery/04-doi-duoi-troi-may-1080.webp 1080w, assets/gallery/04-doi-duoi-troi-may.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Các triền đồi với cây xanh và đường đất" /><figcaption><span>04 / 06</span><strong>Triền đồi và cây xanh</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/hero/rocky-hillside-1280.webp" srcset="assets/hero/rocky-hillside-480.webp 480w, assets/hero/rocky-hillside-800.webp 800w, assets/hero/rocky-hillside-1080.webp 1080w, assets/hero/rocky-hillside-1280.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Sườn núi xanh với những mỏm đá" /><figcaption><span>05 / 06</span><strong>Sườn núi đá</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/gallery/06-toan-canh-vung-doi.webp" srcset="assets/gallery/06-toan-canh-vung-doi-480.webp 480w, assets/gallery/06-toan-canh-vung-doi-800.webp 800w, assets/gallery/06-toan-canh-vung-doi-1080.webp 1080w, assets/gallery/06-toan-canh-vung-doi.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Toàn cảnh các sườn đồi xanh dưới trời mây" /><figcaption><span>06 / 06</span><strong>Toàn cảnh vùng đồi</strong></figcaption></figure>
             </div>
           </div>
           <div class="origin-note"><span class="origin-icon" aria-hidden="true">✳</span><p><strong>Hồ sơ vùng trà Cù Mông</strong><br />Thu hái thủ công · [Địa điểm chính xác] · [Diện tích] · [Giống trà]</p><span class="status-pill">Đang bổ sung chi tiết</span></div>
@@ -179,14 +179,14 @@
               <button class="gallery-arrow" type="button" data-gallery-next aria-label="Ảnh tiếp theo trong mục Cộng đồng và đối tác" aria-controls="community-gallery">→</button>
             </div>
             <div class="gallery-track" id="community-gallery" tabindex="0" role="region" aria-label="Thư viện ảnh con người và các công đoạn làm trà">
-              <figure class="gallery-card"><img src="assets/hero/tea-harvest-1600.webp" srcset="assets/hero/tea-harvest-800.webp 800w, assets/hero/tea-harvest-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 32px), 50vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Nhiều người đội nón thu hái giữa các luống trà" /><figcaption><span>01 / 08</span><strong>Thu hái giữa đồi trà</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/02-thu-hai.webp" width="1280" height="990" loading="lazy" decoding="async" alt="Một người đeo gùi tre đang thu hái lá trà" /><figcaption><span>02 / 08</span><strong>Người thu hái với gùi tre</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/03-gio-tra.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Hai người đeo gùi tre giữa luống trà" /><figcaption><span>03 / 08</span><strong>Gùi tre giữa luống trà</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/04-nhom-nguoi-vuon-tra.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Nhóm người đứng và quan sát giữa vườn trà" /><figcaption><span>04 / 08</span><strong>Mọi người giữa vườn trà</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/05-trai-la.webp" width="1148" height="861" loading="lazy" decoding="async" alt="Hai người trải lá trà xanh trên các tấm bạt" /><figcaption><span>05 / 08</span><strong>Trải lá trên bạt</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/06-sang-tre.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Hai người đang xử lý lá trà trên những sàng tre" /><figcaption><span>06 / 08</span><strong>Phân loại lá trên sàng tre</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/07-khay-tra.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Các sàng tre xếp tầng chứa lá trà" /><figcaption><span>07 / 08</span><strong>Các khay trà xếp tầng</strong></figcaption></figure>
-              <figure class="gallery-card"><img src="assets/community/08-so-che.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Lá trà được trải trên các tấm bạt dưới mái che" /><figcaption><span>08 / 08</span><strong>Trải lá dưới mái che</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/hero/tea-harvest-1600.webp" srcset="assets/hero/tea-harvest-480.webp 480w, assets/hero/tea-harvest-800.webp 800w, assets/hero/tea-harvest-1080.webp 1080w, assets/hero/tea-harvest-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1600" height="1200" loading="lazy" decoding="async" alt="Nhiều người đội nón thu hái giữa các luống trà" /><figcaption><span>01 / 08</span><strong>Thu hái giữa đồi trà</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/02-thu-hai.webp" srcset="assets/community/02-thu-hai-480.webp 480w, assets/community/02-thu-hai-800.webp 800w, assets/community/02-thu-hai-1080.webp 1080w, assets/community/02-thu-hai.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="990" loading="lazy" decoding="async" alt="Một người đeo gùi tre đang thu hái lá trà" /><figcaption><span>02 / 08</span><strong>Người thu hái với gùi tre</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/03-gio-tra.webp" srcset="assets/community/03-gio-tra-480.webp 480w, assets/community/03-gio-tra-800.webp 800w, assets/community/03-gio-tra-1080.webp 1080w, assets/community/03-gio-tra.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Hai người đeo gùi tre giữa luống trà" /><figcaption><span>03 / 08</span><strong>Gùi tre giữa luống trà</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/04-nhom-nguoi-vuon-tra.webp" srcset="assets/community/04-nhom-nguoi-vuon-tra-480.webp 480w, assets/community/04-nhom-nguoi-vuon-tra-800.webp 800w, assets/community/04-nhom-nguoi-vuon-tra-1080.webp 1080w, assets/community/04-nhom-nguoi-vuon-tra.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Nhóm người đứng và quan sát giữa vườn trà" /><figcaption><span>04 / 08</span><strong>Mọi người giữa vườn trà</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/05-trai-la.webp" srcset="assets/community/05-trai-la-480.webp 480w, assets/community/05-trai-la-800.webp 800w, assets/community/05-trai-la-1080.webp 1080w, assets/community/05-trai-la.webp 1148w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1148" height="861" loading="lazy" decoding="async" alt="Hai người trải lá trà xanh trên các tấm bạt" /><figcaption><span>05 / 08</span><strong>Trải lá trên bạt</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/06-sang-tre.webp" srcset="assets/community/06-sang-tre-480.webp 480w, assets/community/06-sang-tre-800.webp 800w, assets/community/06-sang-tre-1080.webp 1080w, assets/community/06-sang-tre.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Hai người đang xử lý lá trà trên những sàng tre" /><figcaption><span>06 / 08</span><strong>Phân loại lá trên sàng tre</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/07-khay-tra.webp" srcset="assets/community/07-khay-tra-480.webp 480w, assets/community/07-khay-tra-800.webp 800w, assets/community/07-khay-tra-1080.webp 1080w, assets/community/07-khay-tra.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Các sàng tre xếp tầng chứa lá trà" /><figcaption><span>07 / 08</span><strong>Các khay trà xếp tầng</strong></figcaption></figure>
+              <figure class="gallery-card"><img src="assets/community/08-so-che.webp" srcset="assets/community/08-so-che-480.webp 480w, assets/community/08-so-che-800.webp 800w, assets/community/08-so-che-1080.webp 1080w, assets/community/08-so-che.webp 1280w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 35px), (max-width: 1304px) calc(50vw - 43px), 609px" width="1280" height="960" loading="lazy" decoding="async" alt="Lá trà được trải trên các tấm bạt dưới mái che" /><figcaption><span>08 / 08</span><strong>Trải lá dưới mái che</strong></figcaption></figure>
             </div>
           </div>
           <div class="origin-note"><span class="origin-icon" aria-hidden="true">✳</span><p><strong>Thông tin cộng đồng và đối tác</strong><br />[Tên, vai trò và quyền công bố của người, đơn vị liên quan đang chờ xác nhận.]</p><span class="status-pill">Đang bổ sung chi tiết</span></div>
@@ -226,9 +226,9 @@
         </div>
       </section>
 
-      <section class="section future-section" aria-labelledby="future-title"><div class="wrap"><div class="section-heading split-heading"><div><h2 id="future-title">Từ Việt Nam <i>đến Thụy Sĩ</i></h2></div><p>Chúng tôi mong muốn đưa Trà Biển TS 567 đến với những người yêu trà tinh tế tại Thụy Sĩ, những nhà sưu tầm trà quý và các đối tác cùng trân trọng sản phẩm thiên nhiên độc đáo.</p></div><div class="future-grid"><article><span>ĐỊNH HƯỚNG</span><h3>Người yêu trà tại Thụy Sĩ</h3><p>Một lời mời khám phá văn hóa trà Việt Nam qua nguồn trà quý từ vùng núi Cù Mông.</p><small>Định hướng giới thiệu</small></article><article><span>CỘNG ĐỒNG VÀ ĐỐI TÁC</span><h3>Con người trong hành trình trà</h3><p>Khám phá những khuôn hình về thu hái, trải lá, phân loại và xếp khay trà.</p><a class="text-link" href="#cong-dong">Xem cộng đồng và đối tác <span aria-hidden="true">↗</span></a></article><article><span>VÙNG TRÀ</span><h3>Khám phá cảnh quan vùng trà</h3><p>Ghé thăm thư viện ảnh cây trà, sườn đồi và khung cảnh thiên nhiên.</p><a class="text-link" href="#vung-tra">Xem ảnh vùng trà <span aria-hidden="true">↗</span></a></article></div></div></section>
+      <section id="dinh-huong" class="section future-section" aria-labelledby="future-title"><div class="wrap"><div class="section-heading split-heading"><div><h2 id="future-title">Từ Việt Nam <i>đến Thụy Sĩ</i></h2></div><p>Chúng tôi mong muốn đưa Trà Biển TS 567 đến với những người yêu trà tinh tế tại Thụy Sĩ, những nhà sưu tầm trà quý và các đối tác cùng trân trọng sản phẩm thiên nhiên độc đáo.</p></div><div class="future-grid"><article><span>ĐỊNH HƯỚNG</span><h3>Người yêu trà tại Thụy Sĩ</h3><p>Một lời mời khám phá văn hóa trà Việt Nam qua nguồn trà quý từ vùng núi Cù Mông.</p><small>Định hướng giới thiệu</small></article><article><span>CỘNG ĐỒNG VÀ ĐỐI TÁC</span><h3>Con người trong hành trình trà</h3><p>Khám phá những khuôn hình về thu hái, trải lá, phân loại và xếp khay trà.</p><a class="text-link" href="#cong-dong">Xem cộng đồng và đối tác <span aria-hidden="true">↗</span></a></article><article><span>VÙNG TRÀ</span><h3>Khám phá cảnh quan vùng trà</h3><p>Ghé thăm thư viện ảnh cây trà, sườn đồi và khung cảnh thiên nhiên.</p><a class="text-link" href="#vung-tra">Xem ảnh vùng trà <span aria-hidden="true">↗</span></a></article></div></div></section>
 
-      <section class="english-statement" lang="en" aria-labelledby="english-title"><div class="wrap english-statement-inner"><p class="english-overline">TS 567 — Mã Dọ Sea Tea, Vietnam</p><h2 id="english-title">TS 567 — THE ESSENCE OF VIETNAM</h2><p class="english-tagline">Rare by Nature. Precious by Tradition.</p><p>A remarkable tea from the mountains of Vietnam, presented to the world with humility, authenticity, and profound respect for nature.</p><p class="english-closing">TS 567 – A rare tea from Vietnam, crafted for discerning tea lovers.</p></div></section>
+      <section id="thong-diep" class="english-statement" lang="en" aria-labelledby="english-title"><div class="wrap english-statement-inner"><p class="english-overline">TS 567 — Mã Dọ Sea Tea, Vietnam</p><h2 id="english-title">TS 567 — THE ESSENCE OF VIETNAM</h2><p class="english-tagline">Rare by Nature. Precious by Tradition.</p><p>A remarkable tea from the mountains of Vietnam, presented to the world with humility, authenticity, and profound respect for nature.</p><p class="english-closing">TS 567 – A rare tea from Vietnam, crafted for discerning tea lovers.</p></div></section>
 
 
       <section class="contact-section" id="lien-he" aria-labelledby="contact-title">
